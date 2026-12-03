@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>校园智能配送系统</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">跳到主要内容</a>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="#publish" aria-label="校园智能配送首页">
+      <span class="brandmark" aria-hidden="true"><i></i></span>
+      <span>校园智能配送<small>课程设计原型</small></span>
+    </a>
+    <div class="sidebar-content">
+      <p class="nav-caption" id="nav-role">下单方</p>
+      <nav id="nav" aria-label="当前角色功能"></nav>
+    </div>
+    <div class="sidebar-foot"><span class="demo-dot" aria-hidden="true"></span>示例数据 · 离线运行</div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <p class="breadcrumb"><span id="scope">下单方</span><span class="breadcrumb-divider" aria-hidden="true">/</span><strong id="current-title">发布配送</strong></p>
+      <div class="head-controls">
+        <label for="role-select">演示角色</label>
+        <select id="role-select" aria-label="切换演示角色">
+          <option value="student">下单方</option>
+          <option value="rider">配送方</option>
+          <option value="admin">平台管理员</option>
+          <option value="ops">系统运营方</option>
+        </select>
+        <button type="button" id="reset" class="secondary"><span aria-hidden="true">↻</span>重置演示</button>
+      </div>
+    </header>
+    <main id="content" tabindex="-1"><div id="page"></div></main>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<noscript>请在启用 JavaScript 的浏览器中打开此文件。</noscript>
+</body>
+</html>
