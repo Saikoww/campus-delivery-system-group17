@@ -1,0 +1,22 @@
+digraph G {
+  graph [bgcolor="transparent", pad="0.20", nodesep="0.30", ranksep="0.47", splines=polyline, fontname="Microsoft YaHei", fontsize=13, fontcolor="#1d3d65"];
+  node [shape=box, style="rounded,filled", margin="0.14,0.10", fillcolor="#f2f7fe", color="#90a9ca", fontcolor="#132948", fontsize=12, fontname="Microsoft YaHei"];
+  edge [color="#557499", arrowsize=0.72, fontcolor="#304e74", fontsize=10, fontname="Microsoft YaHei"];
+  rankdir=LR
+  users[label="校内用户\n四类角色"];
+  identity[label="校内统一身份服务",fillcolor="#eef1f4"];
+  message[label="校内消息服务",fillcolor="#eef1f4"];
+  subgraph cluster_system { label="校园智能配送系统"; color="#aabdd6";
+    web[label="Web 工作台\nHTML · CSS · JavaScript",fillcolor="#e5efff"];
+    api[label="业务 API\nJava · Spring Boot",fillcolor="#e5efff"];
+    worker[label="独立 Worker\nJava · 调度、通知、台账",fillcolor="#e5efff"];
+    pg[label="PostgreSQL\n订单、审计、Outbox",shape=cylinder,fillcolor="#e4f5ed"];
+    cache[label="Redis\n定位与有限缓存",shape=cylinder,fillcolor="#e4f5ed"];
+    web -> api [label="HTTPS / JSON"];
+    api -> pg [label="事务"]; worker -> pg [label="领取和写入"];
+    api -> cache [label="短期读写"]; worker -> cache [label="候选位置"];
+  }
+  users -> web [label="浏览器操作"];
+  api -> identity [label="核验校内身份"];
+  worker -> message [label="投递去敏消息",style=dashed];
+}

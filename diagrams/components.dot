@@ -1,0 +1,16 @@
+digraph G {
+  graph [bgcolor="transparent", pad="0.20", nodesep="0.30", ranksep="0.47", splines=polyline, fontname="Microsoft YaHei", fontsize=13, fontcolor="#1d3d65"];
+  node [shape=box, style="rounded,filled", margin="0.14,0.10", fillcolor="#f2f7fe", color="#90a9ca", fontcolor="#132948", fontsize=12, fontname="Microsoft YaHei"];
+  edge [color="#557499", arrowsize=0.72, fontcolor="#304e74", fontsize=10, fontname="Microsoft YaHei"];
+  rankdir=LR
+  subgraph cluster_api { label="业务 API"; color="#aabdd6";
+    auth[label="鉴权入口"]; order[label="订单应用服务\n规则校验 · 状态机",fillcolor="#e5efff"];
+    handoff[label="交接与异常"]; auth -> order; auth -> handoff; handoff -> order;
+  }
+  event[label="Outbox\n可重试事务事件",shape=cylinder,fillcolor="#e4f5ed"];
+  subgraph cluster_async { label="Worker"; color="#aabdd6";
+    lease[label="事件领取"]; plan[label="候选与路径"];
+    account[label="台账与通知"]; lease -> plan; lease -> account;
+  }
+  order -> event; event -> lease; plan -> order [label="分配命令",style=dashed];
+}

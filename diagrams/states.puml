@@ -1,0 +1,31 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam stateBackgroundColor #EDF4F9
+skinparam stateBorderColor #526C82
+skinparam ArrowColor #3A5268
+
+state "待调度\nPENDING" as Pending
+state "已接单\nASSIGNED" as Assigned
+state "配送中\nIN_TRANSIT" as Transit
+state "待签收\nHANDOVER" as Handover
+state "已签收\nDELIVERED" as Delivered
+state "已取消\nCANCELLED" as Cancelled
+
+[*] --> Pending
+Pending -down-> Assigned : 接单 [资格、容量和版本有效]
+Pending --> Cancelled : 取消 [下单者本人]
+Assigned --> Transit : 取件 [分配有效，证据齐备]
+Assigned --> Pending : 重派 [未取件，授权处置]
+Transit --> Handover : 到达 [无阻塞异常]
+Handover --> Delivered : 核验 [收货码有效且未用]
+Delivered --> [*]
+Cancelled --> [*]
+note right of Transit
+  异常上报建立单独工单。
+  保留履约阶段并限制推进，
+  管理员按证据恢复或处置。
+end note
+@enduml

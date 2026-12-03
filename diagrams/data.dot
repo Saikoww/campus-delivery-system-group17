@@ -1,0 +1,16 @@
+digraph DataView {
+  graph [rankdir=LR, bgcolor="transparent", pad=.25, nodesep=.32, ranksep=.62];
+  node [shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11, fillcolor="#eef5fa", color="#7994ae"];
+  edge [fontname="Microsoft YaHei", fontsize=9, color="#496782", arrowsize=.7];
+  position [label="骑手定位采样"];
+  app [label="API / Worker"];
+  redis [label="Redis\n短期位置及候选", shape=cylinder, fillcolor="#e4f4eb"];
+  postgres [label="PostgreSQL\n订单、交接、台账、Outbox", shape=cylinder, fillcolor="#e4f4eb"];
+  proof [label="受控证据存储\n照片或交接记录索引"];
+  backup [label="恢复介质\n主库快照与连续日志"];
+  position -> app [label="授权上报"];
+  app -> redis [label="按版本和 TTL 写入 / 查候选"];
+  app -> postgres [label="事务和回执"];
+  app -> proof [label="按权限查阅"];
+  postgres -> backup [label="备份"];
+}

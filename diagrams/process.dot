@@ -1,0 +1,17 @@
+digraph Processes {
+  graph [rankdir=LR, bgcolor="transparent", pad=.22, nodesep=.27, ranksep=.57, fontname="Microsoft YaHei"];
+  node [shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=11, fillcolor="#eef5fa", color="#7994ae"];
+  edge [fontname="Microsoft YaHei", fontsize=9, color="#496782", arrowsize=.7];
+  user [label="四端 HTTPS 请求"];
+  subgraph cluster_api { label="业务 API 实例"; color="#b3c8d4"; api [label="请求线程池"]; pool_api [label="核心事务连接池"]; api -> pool_api; }
+  outbox [label="主库订单与 Outbox", shape=cylinder, fillcolor="#e4f4eb"];
+  subgraph cluster_worker { label="独立 Worker 进程"; color="#b3c8d4";
+    lease [label="轮询、租约与回执"]; route [label="调度线程组"]; jobs [label="通知、台账线程组"];
+    lease -> route; lease -> jobs;
+  }
+  user -> api;
+  pool_api -> outbox [label="同事务"];
+  outbox -> lease [label="分批领取"];
+  route -> api [label="条件接单命令", style=dashed];
+  jobs -> outbox [label="去重入账", style=dashed];
+}
