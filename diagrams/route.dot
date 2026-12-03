@@ -1,0 +1,9 @@
+digraph G {
+  graph [bgcolor="transparent", pad="0.20", nodesep="0.30", ranksep="0.47", splines=polyline, fontname="Microsoft YaHei", fontsize=13, fontcolor="#1d3d65"];
+  node [shape=box, style="rounded,filled", margin="0.14,0.10", fillcolor="#f2f7fe", color="#90a9ca", fontcolor="#132948", fontsize=12, fontname="Microsoft YaHei"];
+  edge [color="#557499", arrowsize=0.72, fontcolor="#304e74", fontsize=10, fontname="Microsoft YaHei"];
+  rankdir=LR
+  a[label="学苑驿站",fillcolor="#e4f5ed"]; b[label="教学路口"]; c[label="图书馆"]; d[label="启明公寓",fillcolor="#e4f5ed"];
+  a -> b [label="3"]; b -> d [label="4 · 封路演练",color="#b04831",style=dashed];
+  a -> c [label="4",color="#235cbd"]; c -> d [label="5",color="#235cbd"];
+}

@@ -1,0 +1,42 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam participantBackgroundColor #EBF3FA
+skinparam participantBorderColor #536D83
+skinparam ArrowColor #354F65
+hide footbox
+
+actor "下单方" as Requester
+actor "骑手 A" as CourierA
+actor "骑手 B" as CourierB
+participant "业务 API" as API
+database "PostgreSQL" as DB
+participant "Worker" as Worker
+
+Requester -> API : 发布订单
+API -> DB : 同事务写订单与 Outbox
+DB --> API : 提交成功
+API --> Requester : 返回待调度
+Worker -> DB : 领取受理事件
+Worker ->> CourierA : 发送派单
+Worker ->> CourierB : 推送可接任务
+par 下列请求可能并发
+  CourierA -> API : 应答订单
+else
+  CourierB -> API : 应答同一订单
+end
+API -> DB : 条件写分配及订单版本
+DB --> API : 只生成一条有效分配
+API --> CourierA : 成功（示例胜方）
+API --> CourierB : 409 冲突
+CourierA -> API : 依次确认取件和到达
+CourierA -> API : 提交收货码
+alt 绑定正确、有效且未用
+  API -> DB : 同事务签收、消耗凭据及写事件
+  API --> CourierA : 签收成功
+  Worker -> DB : 按事件 ID 幂等生成应付分录
+else 错码或过期
+  API --> CourierA : 422，保持待签收
+end
+@enduml

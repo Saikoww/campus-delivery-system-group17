@@ -1,0 +1,50 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam nodeBackgroundColor #F0F6FB
+skinparam nodeBorderColor #536D83
+skinparam ArrowColor #354F65
+
+node "校内客户端" as Client <<device>> {
+  artifact "浏览器工作台" as Browser
+}
+rectangle "校内访问区" {
+  node "入口节点" as Proxy <<device>> {
+    artifact "TLS 反向代理" as Gateway
+  }
+}
+rectangle "应用网段" {
+  node "API 节点 A / B" as Servers <<device>> {
+    node "API JVM" <<executionEnvironment>> {
+      artifact "delivery-api.jar" as API
+    }
+  }
+  node "后台节点" as Jobs <<device>> {
+    node "Worker JVM" <<executionEnvironment>> {
+      artifact "delivery-worker.jar" as Worker
+    }
+  }
+}
+rectangle "数据网段" {
+  node "数据库节点" as Data <<device>> {
+    artifact "PostgreSQL 主库" as PG
+  }
+  node "缓存节点" as Cache <<device>> {
+    artifact "Redis 定位缓存" as Redis
+  }
+  node "恢复存储节点" as Backup <<device>> {
+    artifact "基线备份与 WAL" as Archive
+  }
+}
+
+Client -- Proxy : HTTPS 443
+Proxy -- Servers : 应用 LAN / HTTPS
+Servers -- Data : PostgreSQL 5432
+Jobs -- Data : PostgreSQL 5432
+Servers -- Cache : Redis 6379
+Jobs -- Cache : Redis 6379
+Data -- Backup : 备份链路
+@enduml

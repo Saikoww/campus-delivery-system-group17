@@ -1,0 +1,30 @@
+@startuml
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam activityBackgroundColor #ECF4FA
+skinparam activityBorderColor #536D83
+skinparam ArrowColor #354F65
+
+start
+:下单方选择校内取送点与物品;
+while (范围、类别和重量校验通过？) is (否)
+  :保留输入，指出不合规字段;
+  :下单方修改后再次提交;
+endwhile (是)
+:派单或开放抢单;
+:骑手取件、送达并请求签收;
+if (遇到不可通行或无法交接？) then (是)
+  :暂停推进并提交异常证据;
+  if (管理员确认可恢复配送？) then (是)
+    :按处置结果恢复原阶段;
+  else (否)
+    :记录仲裁或返还结果;
+    stop
+  endif
+else (否)
+endif
+:核验收货码并完成签收;
+:生成应付台账;
+stop
+@enduml

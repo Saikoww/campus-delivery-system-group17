@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="595" viewBox="0 0 1110 595" role="img" aria-labelledby="title">
+  <title id="title">校园智能配送系统 UML 用例图</title>
+  <defs>
+    <g id="actor" stroke="#293e51" stroke-width="3" fill="none" stroke-linecap="round">
+      <circle cx="0" cy="-24" r="9" fill="#fff"/>
+      <path d="M 0,-15 V 13 M -17,-2 H 17 M 0,13 L -14,31 M 0,13 L 14,31"/>
+    </g>
+    <marker id="open" markerWidth="14" markerHeight="14" viewBox="0 0 14 14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 1,1 L 13,7 L 1,13" fill="none" stroke="#354e65" stroke-width="2.2"/>
+    </marker>
+    <style>
+      text { fill:#162a3b; font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif; }
+      .boundary { fill:#fff; stroke:#354e65; stroke-width:2.6; }
+      .actor-label { font-size:22px; font-weight:650; text-anchor:middle; }
+      .use-case { fill:#edf4f9; stroke:#536d83; stroke-width:2.6; }
+      .case-name { font-size:21px; text-anchor:middle; }
+      .association,.dependency { fill:none; stroke:#354e65; stroke-width:2.3; stroke-linecap:round; stroke-linejoin:round; }
+      .dependency { stroke-dasharray:8 6; marker-end:url(#open); }
+      .dependency-label { font-size:19px; }
+    </style>
+  </defs>
+  <rect width="1110" height="595" fill="#fff"/>
+  <rect class="boundary" x="180" y="26" width="767" height="549"/>
+  <text x="201" y="61" font-size="23" font-weight="700">校园智能配送系统</text>
+
+  <g class="association">
+    <path d="M 92,126 L 263,108 M 92,139 L 263,193"/>
+    <path d="M 92,313 L 263,193 M 92,317 L 263,278 M 92,324 L 263,363 M 92,333 L 263,448"/>
+    <path d="M 92,449 L 263,448 M 92,533 H 263"/>
+    <path d="M 841,191 H 1011"/>
+  </g>
+  <path class="dependency" d="M 497,108 H 609 L 664,170"/>
+  <path class="dependency" d="M 497,278 H 609 L 664,212"/>
+  <path class="dependency" d="M 497,448 H 600 V 363 H 498"/>
+  <g class="dependency-label">
+    <text x="520" y="98">«include»</text>
+    <text x="520" y="269">«include»</text>
+    <text x="622" y="407">«extend»</text>
+    <text x="622" y="433">[无法继续配送]</text>
+  </g>
+
+  <g>
+    <use href="#actor" x="71" y="130"/><text class="actor-label" x="71" y="190">下单方</text>
+    <use href="#actor" x="71" y="321"/><text class="actor-label" x="71" y="381">配送方</text>
+    <use href="#actor" x="71" y="442"/><text class="actor-label" x="71" y="492">平台管理员</text>
+    <use href="#actor" x="71" y="535"/><text class="actor-label" x="71" y="588">系统运营方</text>
+    <use href="#actor" x="1032" y="191"/><text class="actor-label" x="1032" y="251">统一身份服务</text>
+  </g>
+  <g>
+    <ellipse class="use-case" cx="380" cy="108" rx="117" ry="34"/>
+    <text class="case-name" x="380" y="104">UC-01<tspan x="380" dy="24">发布与取消订单</tspan></text>
+    <ellipse class="use-case" cx="380" cy="193" rx="117" ry="34"/>
+    <text class="case-name" x="380" y="189">UC-04<tspan x="380" dy="24">现场签收与评价</tspan></text>
+    <ellipse class="use-case" cx="380" cy="278" rx="117" ry="34"/>
+    <text class="case-name" x="380" y="274">UC-02<tspan x="380" dy="24">匹配与接单</tspan></text>
+    <ellipse class="use-case" cx="380" cy="363" rx="117" ry="34"/>
+    <text class="case-name" x="380" y="359">UC-03<tspan x="380" dy="24">取件与送达</tspan></text>
+    <ellipse class="use-case" cx="380" cy="448" rx="117" ry="34"/>
+    <text class="case-name" x="380" y="444">UC-05<tspan x="380" dy="24">异常上报与处置</tspan></text>
+    <ellipse class="use-case" cx="380" cy="533" rx="117" ry="34"/>
+    <text class="case-name" x="380" y="529">UC-06<tspan x="380" dy="24">运营对账与导出</tspan></text>
+    <ellipse class="use-case" cx="747" cy="191" rx="94" ry="40"/>
+    <text class="case-name" x="747" y="198">核验角色资格</text>
+  </g>
+</svg>

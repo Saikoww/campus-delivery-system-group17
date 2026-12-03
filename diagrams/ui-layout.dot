@@ -1,0 +1,11 @@
+digraph UI {
+  graph [rankdir=TB, bgcolor="transparent", pad=.23, nodesep=.31, ranksep=.50];
+  node [shape=box, style="rounded,filled", fontname="Microsoft YaHei", fontsize=10, fillcolor="#edf6ee", color="#75a68d"];
+  edge [color="#4e826a", arrowsize=.68];
+  hub [label="校园智能配送工作台\n角色切换 · 导航 · 操作反馈", fillcolor="#d8eedc"];
+  client [label="下单方\n发布配送\n我的订单\n履约详情"];
+  rider [label="配送方\n接单台\n配送任务\n路线导航"];
+  manager [label="平台管理员\n订单监管和异常处理\n校园规则和骑手资质"];
+  ops [label="系统运营方\n运营看板\n结算对账"];
+  hub -> client; hub -> rider; hub -> manager; hub -> ops;
+}

@@ -1,0 +1,84 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam classAttributeIconSize 0
+skinparam classBorderColor #526C82
+skinparam classBackgroundColor #F4F8FC
+skinparam ArrowColor #344F63
+hide circle
+
+entity "account_user" as users {
+  * user_id : PK
+  --
+  subject
+  role
+}
+entity "service_point" as point {
+  * point_id : PK
+  --
+  campus_id
+  active
+}
+entity "policy_version" as policy {
+  * policy_id : PK
+  --
+  version
+  effective_at
+}
+entity "delivery_order" as orders {
+  * order_id : PK
+  --
+  creator_id, recipient_id : FK
+  pickup_id, dropoff_id : FK
+  policy_id : FK
+  status, version
+}
+entity "rider_profile" as rider {
+  * rider_id : PK
+  --
+  user_id : FK, UK
+  used_slots
+}
+entity "assignment" as alloc {
+  * assignment_id : PK
+  --
+  order_id, rider_id : FK
+}
+entity "route_plan" as route {
+  * route_id : PK
+  --
+  assignment_id : FK
+  graph_version
+}
+entity "handoff_event" as handoff {
+  * handoff_id : PK
+  --
+  order_id : FK
+  event_type
+}
+entity "case_ticket" as ticket {
+  * case_id : PK
+  --
+  order_id : FK
+  status
+}
+entity "ledger_entry" as ledger {
+  * entry_id : PK
+  --
+  order_id : FK
+  source_event_id : UK
+}
+users ||--o{ orders : 下单人、收件人
+point ||--o{ orders : 取件、送达点
+policy ||--o{ orders : 生效规则
+users ||--o| rider
+rider ||--o{ alloc
+orders ||--o{ alloc
+alloc ||--o{ route
+orders ||--o{ handoff
+orders ||--o{ ticket
+orders ||--o{ ledger
+@enduml

@@ -1,0 +1,26 @@
+digraph SrsModuleRelations {
+  graph [rankdir=LR, bgcolor="white", pad=.22, nodesep=.32, ranksep=.65,
+         splines=true, outputorder=edgesfirst]
+  node [shape=box, style="rounded,filled", fontname="Microsoft YaHei",
+        fontsize=12, color="#536D83", fillcolor="#F0F5FA", margin=".14,.10"]
+  edge [fontname="Microsoft YaHei", fontsize=10, color="#3A5268",
+        fontcolor="#253D53", arrowsize=.7]
+
+  identity [label="M1  身份与资质\nFR-ID"]
+  order [label="M2  订单与规则\nFR-OR、FR-AD-02", fillcolor="#DEECFA", penwidth=1.5]
+  dispatch [label="M3  调度与路线\nFR-DS、FR-RT"]
+  handoff [label="M4  交接与沟通\nFR-HO"]
+  control [label="M5  监管与异常\nFR-EX、FR-AD-01、FR-AU"]
+  ledger [label="M6  运营与台账\nFR-OP"]
+  notify [label="M7  通知与投递\nFR-NT"]
+
+  {rank=same; identity; handoff; control}
+  {rank=same; dispatch; ledger; notify}
+  identity -> order [label="授权与角色信息"]
+  handoff -> order [label="更新交接状态"]
+  control -> order [label="查单与处置命令"]
+  order -> dispatch [label="待调度事件", style=dashed]
+  order -> dispatch [label="接单回写", dir=back, constraint=false]
+  order -> ledger [label="签收事件", style=dashed]
+  order -> notify [label="待通知事件", style=dashed]
+}
