@@ -1,0 +1,53 @@
+@startuml
+!pragma layout smetana
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam classBorderColor #526C82
+skinparam classBackgroundColor #F4F8FC
+skinparam ArrowColor #344F63
+hide circle
+
+class OrderApplicationService {
+  + submit(command: PlaceOrder): DeliveryOrder
+  + transition(orderId: Long, event: OrderEvent)
+}
+class DeliveryOrder {
+  - orderId: Long
+  - stage: OrderStage
+  - version: Integer
+  + accept(riderId: Long)
+  + pickup()
+  + confirmArrival()
+  + sign()
+}
+class Assignment {
+  - riderId: Long
+  - status: AssignmentStatus
+  - version: Integer
+  + release()
+}
+class HandoffEvent {
+  - eventId: UUID
+  - eventType: HandoffType
+  - evidenceKey: String
+}
+class CaseTicket {
+  - caseId: Long
+  - status: CaseStatus
+  - resolution: String
+  + resolve(action: CaseAction)
+}
+class LedgerEntry {
+  - sourceEventId: UUID
+  - amountCent: Integer
+  - type: EntryType
+  + reverse()
+}
+OrderApplicationService ..> DeliveryOrder : 调用领域行为
+DeliveryOrder "1" -- "0..*" Assignment
+DeliveryOrder "1" -- "0..*" HandoffEvent
+DeliveryOrder "1" -- "0..*" CaseTicket
+DeliveryOrder "1" -- "0..*" LedgerEntry
+@enduml

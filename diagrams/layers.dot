@@ -1,0 +1,18 @@
+digraph G {
+  graph [bgcolor="transparent", pad="0.20", nodesep="0.30", ranksep="0.47", splines=polyline, fontname="Microsoft YaHei", fontsize=13, fontcolor="#1d3d65"];
+  node [shape=box, style="rounded,filled", margin="0.14,0.10", fillcolor="#f2f7fe", color="#90a9ca", fontcolor="#132948", fontsize=12, fontname="Microsoft YaHei"];
+  edge [color="#557499", arrowsize=0.72, fontcolor="#304e74", fontsize=10, fontname="Microsoft YaHei"];
+  rankdir=TB
+  browser[label="表示层\n下单方 · 配送方 · 管理员 · 运营方",fillcolor="#e5efff"];
+  subgraph cluster_logic { label="业务层"; color="#aabdd6";
+    i[label="身份与资质"]; o[label="订单与规则"]; d[label="调度与路线"];
+    h[label="交接与沟通"]; c[label="监管与异常"]; l[label="运营与台账"];
+    n[label="通知与投递"];
+    {rank=same; i; o; d}
+    {rank=same; h; c; l; n}
+    i -> h [style=invis]; o -> c [style=invis]; d -> l [style=invis];
+    h -> o; c -> o; d -> o [label="分配命令"]; o -> l [label="签收事件",style=dashed]; o -> n [label="业务事件",style=dashed];
+  }
+  db[label="数据访问层\nPostgreSQL · 位置缓存 · 证据索引",fillcolor="#e4f5ed"];
+  browser -> i; browser -> o; c -> db; l -> db; h -> db;
+}

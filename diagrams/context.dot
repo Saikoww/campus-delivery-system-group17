@@ -1,0 +1,11 @@
+digraph G {
+  graph [bgcolor="transparent", pad="0.20", nodesep="0.30", ranksep="0.47", splines=polyline, fontname="Microsoft YaHei", fontsize=13, fontcolor="#1d3d65"];
+  node [shape=box, style="rounded,filled", margin="0.14,0.10", fillcolor="#f2f7fe", color="#90a9ca", fontcolor="#132948", fontsize=12, fontname="Microsoft YaHei"];
+  edge [color="#557499", arrowsize=0.72, fontcolor="#304e74", fontsize=10, fontname="Microsoft YaHei"];
+  rankdir=LR
+  s[label="下单方\n发布与追踪"]; r[label="配送方\n接单和交接"]; a[label="平台管理员\n规则与争议"]; o[label="系统运营方\n指标与台账"];
+  system[label="校园智能配送系统\n服务单一校区的下单、调度、配送与监管",fillcolor="#dceafe",penwidth=1.5];
+  id[label="校内统一身份平台\n身份核验",fillcolor="#eef1f4"]; msg[label="校内消息服务\n可选通知",fillcolor="#eef1f4"];
+  s -> system; r -> system; a -> system; o -> system;
+  system -> id [label="认证"]; system -> msg [label="通知",style=dashed];
+}

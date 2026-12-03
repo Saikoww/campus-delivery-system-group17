@@ -1,0 +1,23 @@
+@startgantt
+printscale weekly with week numbering from 1
+Label on first column and left aligned
+project starts 2026-09-28
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 15
+
+[M-01 范围确定] as [M1] happens 2026-09-28
+[1.1 范围与用例] as [Scope] starts 2026-09-28 and ends 2026-10-18
+[1.2 需求与验收] as [SRS] starts 2026-10-11 and ends 2026-11-08
+[1.3 模块、数据库与接口] as [SDD] starts 2026-10-18 and ends 2026-11-08
+[M-02 需求与详细设计] as [M2] happens 2026-11-08
+[1.4 架构决策与评估] as [SAD] starts 2026-10-31 and ends 2026-11-21
+[1.5 原型与流程走查] as [UI] starts 2026-11-14 and ends 2026-11-29
+[M-03 架构与原型走查] as [M3] happens 2026-11-29
+[1.6 一致性复核与交稿] as [Delivery] starts 2026-11-23 and ends 2026-12-05
+[M-04 交稿] as [M4] happens 2026-12-05
+[M1] -> [Scope]
+[SDD] -> [M2]
+[M2] -> [UI]
+[UI] -> [M3]
+[Delivery] -> [M4]
+@endgantt
